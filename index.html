@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Case of the Missing Laptop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Crimson Text', serif;
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #f5f5dc;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+        h1 {
+            text-align: center;
+            color: #daa520;
+            text-shadow: 3px 3px 6px #000;
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        #story {
+            background: rgba(20, 20, 20, 0.9);
+            border: 3px solid #daa520;
+            padding: 25px;
+            margin: 20px 0;
+            width: 80%;
+            max-width: 700px;
+            min-height: 250px;
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.3);
+            font-size: 20px;
+            line-height: 1.7;
+            border-radius: 10px;
+        }
+        #choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 80%;
+            max-width: 700px;
+        }
+        button {
+            background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+            color: #f5f5dc;
+            border: 2px solid #daa520;
+            padding: 15px;
+            font-size: 18px;
+            font-family: 'Crimson Text', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        button:hover {
+            background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+        }
+        button:disabled {
+            background: #1a1a1a;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Case of the Missing Laptop</h1>
+    <div id="story"></div>
+    <div id="choices"></div>
+
+    <script>
+        const scenes = {
+            start: {
+                text: "You are a private detective in a rain-soaked city. Your client, a nervous businessman, reports his laptop stolen. It contains sensitive company data. You decide to investigate. Where do you start?",
+                choices: [
+                    { text: "Search the office where it was last seen.", next: "office" },
+                    { text: "Check the client's home for clues.", next: "home" }
+                ]
+            },
+            office: {
+                text: "At the office, you find the desk in disarray. Papers are scattered, and there's a broken window. You notice a suspicious note: 'Meet me at the docks at midnight.' What do you do?",
+                choices: [
+                    { text: "Follow the note to the docks.", next: "docks" },
+                    { text: "Question the office security guard.", next: "guard" }
+                ]
+            },
+            home: {
+                text: "At the client's home, you find everything in order. But in the study, you discover a hidden safe. Inside is a USB drive labeled 'Backup'. What next?",
+                choices: [
+                    { text: "Plug in the USB drive to see what's on it.", next: "usb" },
+                    { text: "Confront the client about the safe.", next: "confront" }
+                ]
+            },
+            docks: {
+                text: "At the docks, under the cover of night, you spot a shadowy figure. It's the thief! You confront them, and they reveal it was an inside job. The client was selling the data. You recover the laptop. Case solved!",
+                choices: [
+                    { text: "Start over", next: "start" }
+                ]
+            },
+            guard: {
+                text: "The guard admits he saw someone suspicious. It leads you to the docks, where you catch the thief. The client thanks you, but you sense something off. Later, you find out the client staged it for insurance. Partial win.",
+                choices: [
+                    { text: "Start over", next: "start" }
+                ]
+            },
+            usb: {
+                text: "The USB contains evidence of the client's embezzlement. He stole his own laptop to cover his tracks. You turn him in. The mystery is solved, but at a cost to your reputation.",
+                choices: [
+                    { text: "Start over", next: "start" }
+                ]
+            },
+            confront: {
+                text: "The client panics and confesses. He hid the laptop to fake the theft for insurance money. You return it, but he skips town. You get paid, but the city remains shady.",
+                choices: [
+                    { text: "Start over", next: "start" }
+                ]
+            }
+        };
+
+        let currentScene = 'start';
+
+        function displayScene(sceneId) {
+            const scene = scenes[sceneId];
+            document.getElementById('story').textContent = scene.text;
+            const choicesDiv = document.getElementById('choices');
+            choicesDiv.innerHTML = '';
+            scene.choices.forEach(choice => {
+                const button = document.createElement('button');
+                button.textContent = choice.text;
+                button.onclick = () => displayScene(choice.next);
+                choicesDiv.appendChild(button);
+            });
+        }
+
+        // Initialize
+        displayScene(currentScene);
+    </script>
+</body>
+</html>
